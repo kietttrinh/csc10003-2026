@@ -10,28 +10,30 @@ private:
 public:
     Array(): m_data(nullptr), m_size(0) {}
 
-    Array(int length) : m_size(length) {
-        this->m_data = new T[m_size]();
+    Array(int length) : m_size(length > 0 ? length : 0), m_data(nullptr) {
+        if (m_size > 0) this->m_data = new T[m_size]();
     };
 
-    Array(T* data[], int length) : m_size(length) {
-        this->m_data = new T[m_size];
-        // std::memcpy(dest, src, total_bytes)
-        std::memcpy(this->m_data, data, m_size * sizeof(T));
+    Array(const T* data, int length) : m_size(length > 0 ? length : 0), m_data(nullptr) {
+        if (m_size > 0)
+        {
+            this->m_data = new T[m_size];
+            for (int i = 0; i < m_size; ++i)
+                m_data[i] = data[i];
+        }
     };
 
-    Array(const Array<T> &a) : m_size(a.m_size) {
-        this->m_data = new T[a.m_size];
-        std::memcpy(this->m_data, a.m_data, m_size * sizeof(T));
+    Array(const Array<T> &a) : m_size(a.m_size), m_data(nullptr) {
+        if (m_size > 0)
+        {
+            this->m_data = new T[a.m_size];
+            for (int i = 0; i < m_size; ++i)
+                m_data[i] = a.m_data[i];
+        }
     };
 
     ~Array() {
-        if (m_data != nullptr)
-        {
-            delete[] m_data;
-            m_data = nullptr;
-            m_size = 0;
-        }
+        delete[] m_data;
     }
 };
 
